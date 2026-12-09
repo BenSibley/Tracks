@@ -147,7 +147,7 @@ function ct_tracks_author_social_icons() {
 			} elseif ( $key == 'googleplus' ) {
 				echo "<a href='" . esc_url( get_the_author_meta( $social_site ) ) . "'><i class=\"fa fa-google-plus-square\"></i></a>";
 			} elseif ( $key == 'email' ) {
-				echo "<a href='mailto:" . antispambot( is_email( get_the_author_meta( $social_site ) ) ) . "'><i class=\"fa fa-envelope\"></i></a>";
+				echo "<a href='" . esc_url( 'mailto:' . antispambot( is_email( get_the_author_meta( $social_site ) ) ), array( 'mailto' ) ) . "'><i class=\"fa fa-envelope\"></i></a>";
 			} else {
 				echo "<a href='" . esc_url( get_the_author_meta( $social_site ) ) . "'><i class=\"fa fa-$key-square\"></i></a>";
 			}

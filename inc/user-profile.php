@@ -154,7 +154,7 @@ function ct_tracks_add_social_profile_settings( $user ) {
 					<?php if ( $key == 'email' ) : ?>
 						<input type='text' id='<?php echo esc_attr( $key ); ?>-profile' class='regular-text'
 						       name='<?php echo esc_attr( $key ); ?>-profile'
-						       value='<?php echo is_email( get_the_author_meta( $social_site, $user->ID ) ); ?>'/>
+						       value='<?php echo esc_attr( is_email( get_the_author_meta( $social_site, $user->ID ) ) ); ?>'/>
 					<?php elseif ( $key == 'phone' ) : ?>
 						<input type='url' id='<?php echo esc_attr( $key ); ?>-profile' class='regular-text'
 						       name='<?php echo esc_attr( $key ); ?>-profile'
@@ -176,6 +176,11 @@ add_action( 'edit_user_profile', 'ct_tracks_add_social_profile_settings' );
 function ct_tracks_save_social_profiles( $user_id ) {
 
 	if ( ! current_user_can( 'edit_user', $user_id ) ) {
+		return false;
+	}
+
+	// match the display check so users who never see the fields can't save them
+	if ( ! current_user_can( 'edit_posts' ) ) {
 		return false;
 	}
 
