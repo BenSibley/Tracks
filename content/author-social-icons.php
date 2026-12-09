@@ -58,7 +58,8 @@ foreach ( $social_sites as $key => $social_site ) {
 			</a>
 		<?php } else { ?>
 			<a class="<?php echo esc_attr( $key ); ?>" target="_blank"
-			   href="<?php echo esc_url( get_the_author_meta( $social_site ) ); ?>">
+			   href="<?php echo esc_url( get_the_author_meta( $social_site ) ); ?>"
+			   <?php if ( $key == 'mastodon' ) { echo 'rel="me"'; } ?>>
 				<i class="<?php echo esc_attr( $class ); ?>"
 				   title="<?php printf( esc_attr__( '%s icon', 'tracks' ), $key ); ?>"></i>
 			</a>

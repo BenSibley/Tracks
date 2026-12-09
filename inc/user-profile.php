@@ -5,6 +5,7 @@ if ( ! function_exists( 'ct_tracks_social_array' ) ) {
 
 		$social_sites = array(
 			'twitter'       => 'twitter_profile',
+			'bluesky'       => 'bluesky_profile',
 			'facebook'      => 'facebook_profile',
 			'instagram'     => 'instagram_profile',
 			'linkedin'      => 'linkedin_profile',
@@ -34,6 +35,7 @@ if ( ! function_exists( 'ct_tracks_social_array' ) ) {
 			'goodreads'			=> 'goodreads_profile',
 			'google-wallet' => 'google_wallet_profile',
 			'hacker-news'   => 'hacker-news_profile',
+			'mastodon'      => 'mastodon_profile',
 			'medium'        => 'medium_profile',
 			'meetup'        => 'meetup_profile',
 			'mixcloud'      => 'mixcloud_profile',
